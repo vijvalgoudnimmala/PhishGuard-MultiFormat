@@ -120,7 +120,7 @@ def scan_qr(image_path: str, model_path: str = "/content/drive/MyDrive/phishguar
     prob_legit = float(model.predict_proba(X_one)[0, 1])
     risk_score = round((1.0 - prob_legit) * 100, 2)
 
-    explainer = shap.TreeExplainer(model)
+    base_model = model.calibrated_classifiers_[0].estimator if hasattr(model, "calibrated_classifiers_") else model; explainer = shap.TreeExplainer(base_model)
     sv = explainer.shap_values(X_one)[0]
     # Negative SHAP pushes toward class 0 (phishing)
     top_idx = np.argsort(sv)[:3]
