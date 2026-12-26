@@ -1,0 +1,30 @@
+{
+  "model": "XGBoost_URL_Only_Lexical",
+  "features": [
+    "url_len",
+    "host_len",
+    "path_len",
+    "query_len",
+    "dot_count",
+    "hyphen_count",
+    "slash_count",
+    "at_count",
+    "question_count",
+    "amp_count",
+    "eq_count",
+    "digit_ratio",
+    "special_ratio",
+    "subdomain_count",
+    "is_https",
+    "has_ip",
+    "is_shortener",
+    "suspicious_word_count",
+    "url_entropy",
+    "host_entropy"
+  ],
+  "roc_auc": 0.99794,
+  "pr_auc": 0.99739,
+  "f1": 0.99617,
+  "cv5_f1_mean": 0.99625,
+  "cv5_f1_std": 0.00027
+}
